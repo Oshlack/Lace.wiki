@@ -69,7 +69,7 @@ This will load igv (if you have it installed), then one simply has to load the S
 
 5) Sort and Index bam files (if want to view in IGV)
 
-** Further optional analyses **
+**Further optional analyses**
 - Extract Differential Expression at gene level (e.g. using Corset or DESeq, limma/voom)
 - Extract differential transcript/exon usage(e.g. with DEXseq or voom/diffsplice)
 - Cryptic Cancer variants
