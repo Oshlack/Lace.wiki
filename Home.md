@@ -12,7 +12,7 @@ Additionally, **SuperTranscript** can provide two complementary annotations of t
 2) An annotation built from using the transcript coverage over the SuperTranscript. In other words, it annotates where the transcripts used to build the SuperTranscript map back to the SuperTranscript.
 
 
-** The Algorithm **
+**The Algorithm**
 
 The algorithm can be thought of as the following steps:
 1) Input a list of contigs/trancsripts and their sequence in a fasta file and a text file with the clustering information for which gene/cluster each transcript belongs to.
@@ -24,13 +24,13 @@ For each gene:
 5) Topologically sort the nodes ( each node know is a string of bases from the original unsimplified graph) using Khan's algorithm, which will give a non-unique sorting of the bases.
 6) Extract the annotations (both SuperBlock style and transcript style)
 
-** Visualisation **
+**Visualisation**
 
 The output of SuperTranscript is a fasta file and two annotation files (.gff). These can be easily read into the Integrative Genomics Viewer (IGV - https://www.broadinstitute.org/igv/) where one can easily view the read coverage of the SuperTranscript and the various annotations.
 
 # Code Example
 
-** Producing SuperTranscript **
+**Producing SuperTranscript**
 
     python ParaClusters.py Genome.fasta Clusters.txt
 
@@ -47,6 +47,26 @@ Options:
 -C To run in cleanup mode, this deletes all intermediate fasta and psl files (except the SuperTranscript ones)
 -a Boolen flag to produce the annotation with the transcript coverage (note: this takes approximately 10% more time to run). Default is that this flag is True.
 
-Pre-requisite:
+**Pre-requisite**:
 Standalone BLAT installed on your computer (depending on which version of BLAT you use, results may differ)
+
+
+**IGV viewer**
+
+To start IGV from the command line, simply type:
+    igv
+This will load igv (if you have it installed), then one simply has to load the SuperDuper.fasta file which contains the sequence for each gene. The sorted .bam files which contains the reads mapped to the SuperDuper.fasta and the annotation files, SuperDuper.gff and SuperDuper_trans.gff (remembering to expand them using a right click on the annotation object in igv and choosing expanded view mode).
+
+# A suggested pipeline for deNovo assembled non-model organisms
+
+1) Run a DeNovo assembly (e.g. with Trinity)
+2) Cluster the contigs into genes (e.g. Using Trinity or Corset)
+3) Build SuperTranscript and annotations.
+4) Map reads to SuperTranscript
+5) Sort and Index bam files (if want to view in IGV)
+
+** Further optional analyses **
+- Extract Differential Expression at gene level (e.g. using Corset or DESeq, limma/voom)
+- Extract differential transcript/exon usage(e.g. with DEXseq or voom/diffsplice)
+- Cryptic Cancer variants
 
