@@ -60,9 +60,13 @@ This will load igv (if you have it installed), then one simply has to load the S
 # A suggested pipeline for deNovo assembled non-model organisms
 
 1) Run a DeNovo assembly (e.g. with Trinity)
+
 2) Cluster the contigs into genes (e.g. Using Trinity or Corset)
+
 3) Build SuperTranscript and annotations.
+
 4) Map reads to SuperTranscript
+
 5) Sort and Index bam files (if want to view in IGV)
 
 ** Further optional analyses **
