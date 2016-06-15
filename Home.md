@@ -7,9 +7,8 @@ The aim of **SuperTranscript** is simple: from a group of transcripts, de novo c
 **Annotations**
 Additionally, **SuperTranscript** can provide two complementary annotations of these SuperTranscripts:
 
-1) An annotation by **SuperBlocks** whom are defined by matched overlapping parts of two or more of the contigs which build the  **SuperTranscript**, these are undiverging paths on the graph. These **SuperBlocks** are thought of as exon like structures, in reality they can include fewer or greater number of bases than one exon from annotated genome. 
-
-2) An annotation built from using the transcript coverage over the SuperTranscript. In other words, it annotates where the transcripts used to build the SuperTranscript map back to the SuperTranscript.
+1) An annotation by **SuperBlocks** whom are defined by matched overlapping parts of two or more of the contigs which build the  **SuperTranscript**, these are undiverging paths on the graph. These **SuperBlocks** are thought of as exon like structures, in reality they can include fewer or greater number of bases than one exon from annotated genome.   
+2) An annotation built from using the transcript coverage over the SuperTranscript. In other words, it annotates where the transcripts used to build the SuperTranscript map back to the SuperTranscript.  
 
 
 **The Algorithm**
@@ -17,16 +16,12 @@ Additionally, **SuperTranscript** can provide two complementary annotations of t
 The algorithm can be thought of as the following steps:
 1) Input a list of contigs/trancsripts and their sequence in a fasta file and a text file with the clustering information for which gene/cluster each transcript belongs to.
 
-For each gene:
-2) Using BLAT (https://genome.ucsc.edu/FAQ/FAQblat.html) pairwise align each transcript in the cluster to find the regions  which overlap.
-
-3) Construct a directed graph, where each node is a base in one of the transcripts and the directed edge retains the ordering of the bases in each transcript. Using the pairwise alignments of all clusters merge shared bases (nodes) together.
-
-4) Simplify graph and remove all cycles in order to create a Directed Acyclic Graph (DAG), necessary for the next step.
-
-5) Topologically sort the nodes ( each node know is a string of bases from the original unsimplified graph) using Khan's algorithm, which will give a non-unique sorting of the bases.
-
-6) Extract the annotations (both SuperBlock style and transcript style)
+For each gene:  
+2) Using BLAT (https://genome.ucsc.edu/FAQ/FAQblat.html) pairwise align each transcript in the cluster to find the regions  which overlap.  
+3) Construct a directed graph, where each node is a base in one of the transcripts and the directed edge retains the ordering of the bases in each transcript. Using the pairwise alignments of all clusters merge shared bases (nodes) together.  
+4) Simplify graph and remove all cycles in order to create a Directed Acyclic Graph (DAG), necessary for the next step.  
+5) Topologically sort the nodes ( each node know is a string of bases from the original unsimplified graph) using Khan's algorithm, which will give a non-unique sorting of the bases.  
+6) Extract the annotations (both SuperBlock style and transcript style)  
 
 **Visualisation**
 
@@ -63,18 +58,14 @@ This will load igv (if you have it installed), then one simply has to load the S
 
 # A suggested pipeline for deNovo assembled non-model organisms
 
-1) Run a DeNovo assembly (e.g. with Trinity)
-
-2) Cluster the contigs into genes (e.g. Using Trinity or Corset)
-
-3) Build SuperTranscript and annotations.
-
-4) Map reads to SuperTranscript
-
-5) Sort and Index bam files (if want to view in IGV)
+1) Run a DeNovo assembly (e.g. with Trinity)  
+2) Cluster the contigs into genes (e.g. Using Trinity or Corset)  
+3) Build SuperTranscript and annotations.   
+4) Map reads to SuperTranscript  
+5) Sort and Index bam files (if want to view in IGV)  
 
 **Further optional analyses**
-- Extract Differential Expression at gene level (e.g. using Corset or DESeq, limma/voom)
-- Extract differential transcript/exon usage(e.g. with DEXseq or voom/diffsplice)
-- Cryptic Cancer variants
+- Extract Differential Expression at gene level (e.g. using Corset or DESeq, limma/voom)  
+- Extract differential transcript/exon usage(e.g. with DEXseq or voom/diffsplice)  
+- Cryptic Cancer variants  
 
