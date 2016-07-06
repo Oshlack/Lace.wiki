@@ -41,10 +41,6 @@ The output of SuperTranscript is a fasta file and two annotation files (.gff). T
 
 Where _Genome.fasta_ if a fasta file which contains all the transcripts in all the genes/clusters you wish to construct a SueprTranscript for. _Clusters.txt_ is a text file containing a two tab seperated columns containing the transcript/contig name in the first column and the cluster/gene name in the second column (as is the output of Corset).
 
-If you already have a fasta file for each gene, i.e GeneA.fasta which contains all (and only) transcripts for GeneA, then one simply needs to pass the list of fasta files as text file:
-
-    python ParaClusters.py ListofFiles.txt
-
 These both run in parallel mode (each gene can be run as a seperate stand alone thread).
 
 Options:
