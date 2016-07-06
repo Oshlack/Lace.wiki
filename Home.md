@@ -4,6 +4,12 @@ The aim of this wiki is to provide the user a brief explanation of this tool and
 
 The aim of **SuperTranscript** is simple: from a group of transcripts, de novo contigs, reference sequence (or a mixture of all the above) to construct a long transcript (a SuperTranscript) containing all the bases from all the shorter sequences whilst preserving the ordering in which they come in the shorter trancsripts. 
 
+**Installation**
+
+There are two pre-requisites for Ribbon:
+1) Anaconda for python3 (which will come with all necessary python packages) - https://www.continuum.io/downloads
+2) BLAT v.35 (Download zip file and install as per README - https://users.soe.ucsc.edu/~kent/src/)
+
 **Annotations**
 Additionally, **SuperTranscript** can provide two complementary annotations of these SuperTranscripts:
 
@@ -68,4 +74,3 @@ This will load igv (if you have it installed), then one simply has to load the S
 - Extract Differential Expression at gene level (e.g. using Corset or DESeq, limma/voom)  
 - Extract differential transcript/exon usage(e.g. with DEXseq or voom/diffsplice)  
 - Cryptic Cancer variants  
-
