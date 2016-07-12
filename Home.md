@@ -1,10 +1,10 @@
 [[https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/logo.png]]
 
-Welcome to the SuperTranscript wiki!
+Welcome to the Ribbon wiki!
 
 The aim of this wiki is to provide the user a brief explanation of this tool and how to use it.
 
-The aim of **SuperTranscript** is simple: from a group of transcripts, de novo contigs, reference sequence (or a mixture of all the above) to construct a long transcript (a SuperTranscript) containing all the bases from all the shorter sequences whilst preserving the ordering in which they come in the shorter trancsripts. 
+The aim of **Ribbon** is simple: from a group of transcripts, de novo contigs, reference sequence (or a mixture of all the above) to construct a long transcript (a **SuperTranscript**) containing all the bases from all the shorter sequences whilst preserving the ordering in which they come in the shorter trancsripts. 
 
 **Installation**
 
@@ -32,6 +32,8 @@ For each gene:
 **4)** Simplify graph and remove all cycles in order to create a Directed Acyclic Graph (DAG), necessary for the next step.  
 **5)** Topologically sort the nodes ( each node know is a string of bases from the original unsimplified graph) using Khan's algorithm, which will give a non-unique sorting of the bases.  
 **6)** Extract the annotations (both SuperBlock style and transcript style)  
+
+
 Example of a cycle break:
 [[https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/CycleBreak.png]]
 
@@ -47,7 +49,7 @@ The output of SuperTranscript is a fasta file and two annotation files (.gff). T
 
 Where _Genome.fasta_ if a fasta file which contains all the transcripts in all the genes/clusters you wish to construct a SueprTranscript for. _Clusters.txt_ is a text file containing a two tab seperated columns containing the transcript/contig name in the first column and the cluster/gene name in the second column (as is the output of Corset).
 
-These both run in parallel mode (each gene can be run as a seperate stand alone thread).
+These both run in parallel mode (each gene can be run as a separate stand alone thread).
 
 Options:
 -n Number of cores to run on (default is max. number of cores available)  
