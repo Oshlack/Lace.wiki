@@ -9,8 +9,8 @@ The aim of **Ribbon** is simple: from a group of transcripts, de novo contigs, r
 **Installation**
 
 There are two pre-requisites for Ribbon:
-1) Anaconda for python3 (which will come with all necessary python packages) - https://www.continuum.io/downloads
-2) BLAT v.35 (Download zip file and install as per README - https://users.soe.ucsc.edu/~kent/src/)
+**1)** Anaconda for python3 (which will come with all necessary python packages) - https://www.continuum.io/downloads
+**2)** BLAT v.35 (Download zip file and install as per README - https://users.soe.ucsc.edu/~kent/src/)
 
 **Annotations**
 Additionally, **SuperTranscript** can provide two complementary annotations of these SuperTranscripts:
