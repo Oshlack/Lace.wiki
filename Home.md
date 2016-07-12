@@ -33,8 +33,9 @@ For each gene:
 **5)** Topologically sort the nodes ( each node know is a string of bases from the original unsimplified graph) using Khan's algorithm, which will give a non-unique sorting of the bases.  
 **6)** Extract the annotations (both SuperBlock style and transcript style)  
 
-
 Example of a cycle break:
+
+
 [[https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/CycleBreak.png]]
 
 **Visualisation**
