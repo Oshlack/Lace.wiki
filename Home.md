@@ -15,9 +15,9 @@ There are two pre-requisites for Ribbon:
 
 
 **Annotations**
-Additionally, **SuperTranscript** can provide two complementary annotations of these SuperTranscripts:
+Additionally, **Ribbon** can provide two complementary annotations of these SuperTranscripts:
 
-**1)** An annotation by **SuperBlocks** whom are defined by matched overlapping parts of two or more of the contigs which build the  **SuperTranscript**, these are undiverging paths on the graph. These **SuperBlocks** are thought of as exon like structures, in reality they can include fewer or greater number of bases than one exon from annotated genome.   
+**1)** An annotation by **SuperBlocks** whom are defined by matched overlapping parts of two or more of the contigs which build the  **SuperTranscript**, these are non-diverging paths on the graph. These **SuperBlocks** are thought of as exon like structures, in reality they can include fewer or greater number of bases than one exon from annotated genome.   
 **2)** An annotation built from using the transcript coverage over the SuperTranscript. In other words, it annotates where the transcripts used to build the SuperTranscript map back to the SuperTranscript.  
 
 
@@ -46,7 +46,7 @@ The output of SuperTranscript is a fasta file and two annotation files (.gff). T
 
 # Code Example
 
-**Producing SuperTranscript**
+**Producing a SuperTranscript**
 
     python ParaClusters.py Genome.fasta Clusters.txt
 
@@ -58,10 +58,7 @@ Options:
 -n Number of cores to run on (default is max. number of cores available)  
 -C To run in cleanup mode, this deletes all intermediate fasta and psl files (except the SuperTranscript ones)  
 -a Boolen flag to produce the annotation with the transcript coverage (note: this takes approximately 10% more time to run). Default is that this flag is True.  
-
-**Pre-requisite**:
-Standalone BLAT installed on your computer (depending on which version of BLAT you use, results may differ)
-
+-h For help on which commands you require.
 
 **IGV viewer**
 
@@ -79,5 +76,5 @@ This will load igv (if you have it installed), then one simply has to load the S
 
 **Further optional analyses**
 - Extract Differential Expression at gene level (e.g. using Corset or DESeq, limma/voom)  
-- Extract differential transcript/exon usage(e.g. with DEXseq or voom/diffsplice)  
+- Extract differential transcript/exon usage(e.g. with DEXseq or edgeR/voom/diffsplice)  
 - Cryptic Cancer variants  
