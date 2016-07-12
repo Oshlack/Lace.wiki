@@ -1,3 +1,5 @@
+[[https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/logo.png]]
+
 Welcome to the SuperTranscript wiki!
 
 The aim of this wiki is to provide the user a brief explanation of this tool and how to use it.
@@ -22,13 +24,15 @@ Additionally, **SuperTranscript** can provide two complementary annotations of t
 The algorithm can be thought of as the following steps:
 **1)** Input a list of contigs/trancsripts and their sequence in a fasta file and a text file with the clustering information for which gene/cluster each transcript belongs to.
 
+[[https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/Software_flow_v2.png]]
+
 For each gene:  
 **2)** Using BLAT (https://genome.ucsc.edu/FAQ/FAQblat.html) pairwise align each transcript in the cluster to find the regions  which overlap.  
 **3)** Construct a directed graph, where each node is a base in one of the transcripts and the directed edge retains the ordering of the bases in each transcript. Using the pairwise alignments of all clusters merge shared bases (nodes) together.  
 **4)** Simplify graph and remove all cycles in order to create a Directed Acyclic Graph (DAG), necessary for the next step.  
 **5)** Topologically sort the nodes ( each node know is a string of bases from the original unsimplified graph) using Khan's algorithm, which will give a non-unique sorting of the bases.  
 **6)** Extract the annotations (both SuperBlock style and transcript style)  
-
+Example of a cycle break:
 [[https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/CycleBreak.png]]
 
 **Visualisation**
