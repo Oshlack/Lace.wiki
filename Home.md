@@ -1,4 +1,4 @@
-[[https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/logo.png]]
+[[https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/Ribbon.png]]
 
 Welcome to the Ribbon wiki!
 
