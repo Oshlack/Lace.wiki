@@ -60,6 +60,8 @@ Options:
 -a Boolen flag to produce the annotation with the transcript coverage (note: this takes approximately 10% more time to run). Default is that this flag is True.  
 -h For help on which commands you require.
 
+Note: By default all the fasta files and psl files required for the BLAT pair-wise allignment will be produced in the folder where your cluster mapping text file is.
+
 **IGV viewer**
 
 To start IGV from the command line, simply type:
