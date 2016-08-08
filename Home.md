@@ -54,24 +54,24 @@ Where _Genome.fasta_ if a fasta file which contains all the transcripts in all t
 
 This runs in parallel mode (each gene can be run as a separate stand alone thread).
 
-To get the help options simply type:
+To get the help options simply type:  
     python Ribbon.py --help
 
-usage: Ribbon.py [-h] [--cores CORES] [--alternate] [--clear]
+    usage: Ribbon.py [-h] [--cores CORES] [--alternate] [--clear]
                  GenomeFile ClusterFile  
 
-positional arguments:  
-  GenomeFile        The name of the fasta file containing all transcripts  
-  ClusterFile       The name of the text file with the transcript to cluster
+    positional arguments:  
+      GenomeFile        The name of the fasta file containing all transcripts  
+      ClusterFile       The name of the text file with the transcript to cluster
                     mapping  
 
-optional arguments:  
-  -h, --help        show this help message and exit  
-  --cores CORES     The number of cores you wish to run the job on (default =  
+    optional arguments:  
+      -h, --help        show this help message and exit  
+      --cores CORES     The number of cores you wish to run the job on (default =  
                     4)  
-  --alternate, -aa  Create alternate annotations and create metrics on success  
+      --alternate, -aa  Create alternate annotations and create metrics on success  
                     of SuperTranscript Building  
-  --clear, -c       Clear intermediate files after processing  
+      --clear, -c       Clear intermediate files after processing  
 
 
 Note: By default all the fasta files and psl files required for the BLAT pair-wise allignment will be produced in the folder where your cluster mapping text file is.  
@@ -80,15 +80,15 @@ Note: By default all the fasta files and psl files required for the BLAT pair-wi
 
     python Checker.py SuperDuper.fasta
 
-usage: Checker.py [-h] [--cores CORES] SuperFile  
+    usage: Checker.py [-h] [--cores CORES] SuperFile  
 
-positional arguments:  
-  SuperFile      The name of the SuperDuper.fasta file created by  
+    positional arguments:  
+      SuperFile      The name of the SuperDuper.fasta file created by  
                  SuperTranscript  
 
-optional arguments:  
-  -h, --help     show this help message and exit   
-  --cores CORES  The number of cores you wish to run the job on (default = 4)  
+    optional arguments:  
+      -h, --help     show this help message and exit   
+      --cores CORES  The number of cores you wish to run the job on (default = 4)  
 
 **IGV viewer**
 
