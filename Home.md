@@ -58,37 +58,37 @@ To get the help options simply type:
     python Ribbon.py --help
 
 usage: Ribbon.py [-h] [--cores CORES] [--alternate] [--clear]
-                 GenomeFile ClusterFile
+                 GenomeFile ClusterFile  
 
-positional arguments:
-  GenomeFile        The name of the fasta file containing all transcripts
+positional arguments:  
+  GenomeFile        The name of the fasta file containing all transcripts  
   ClusterFile       The name of the text file with the transcript to cluster
-                    mapping
+                    mapping  
 
-optional arguments:
-  -h, --help        show this help message and exit
-  --cores CORES     The number of cores you wish to run the job on (default =
-                    4)
-  --alternate, -aa  Create alternate annotations and create metrics on success
-                    of SuperTranscript Building
-  --clear, -c       Clear intermediate files after processing
+optional arguments:  
+  -h, --help        show this help message and exit  
+  --cores CORES     The number of cores you wish to run the job on (default =  
+                    4)  
+  --alternate, -aa  Create alternate annotations and create metrics on success  
+                    of SuperTranscript Building  
+  --clear, -c       Clear intermediate files after processing  
 
 
-Note: By default all the fasta files and psl files required for the BLAT pair-wise allignment will be produced in the folder where your cluster mapping text file is.
+Note: By default all the fasta files and psl files required for the BLAT pair-wise allignment will be produced in the folder where your cluster mapping text file is.  
 
-** Extracting the annotation of transcripts against the SuperTranscript **
+**Extracting the annotation of transcripts against the SuperTranscript**
 
     python Checker.py SuperDuper.fasta
 
-usage: Checker.py [-h] [--cores CORES] SuperFile
+usage: Checker.py [-h] [--cores CORES] SuperFile  
 
-positional arguments:
-  SuperFile      The name of the SuperDuper.fasta file created by
-                 SuperTranscript
+positional arguments:  
+  SuperFile      The name of the SuperDuper.fasta file created by  
+                 SuperTranscript  
 
-optional arguments:
-  -h, --help     show this help message and exit
-  --cores CORES  The number of cores you wish to run the job on (default = 4)
+optional arguments:  
+  -h, --help     show this help message and exit   
+  --cores CORES  The number of cores you wish to run the job on (default = 4)  
 
 **IGV viewer**
 
@@ -96,19 +96,19 @@ To start IGV from the command line, simply type:
     igv
 This will load igv (if you have it installed), then one simply has to load the SuperDuper.fasta file which contains the sequence for each gene. The sorted .bam files which contains the reads mapped to the SuperDuper.fasta and the annotation files, SuperDuper.gff and SuperDuper_trans.gff (remembering to expand them using a right click on the annotation object in igv and choosing expanded view mode).
 
-** Viewing transcript coverage on SuperTranscript **
+**Viewing transcript coverage on SuperTranscript**
 
 Another function which the Ribbon package includes is to view for a given gene the coverage of each transcript on the SuperTranscript.
 
     python STViewer.py GeneName
 
-usage: STViewer.py [-h] GeneName
+usage: STViewer.py [-h] GeneName  
 
-positional arguments:
-  GeneName    The name of the gene whom you wish to view
+positional arguments:  
+  GeneName    The name of the gene whom you wish to view  
 
-optional arguments:
-  -h, --help  show this help message and exit
+optional arguments:  
+  -h, --help  show this help message and exit  
 
 
 
