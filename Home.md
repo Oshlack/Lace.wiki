@@ -102,13 +102,13 @@ Another function which the Ribbon package includes is to view for a given gene t
 
     python STViewer.py GeneName
 
-usage: STViewer.py [-h] GeneName  
+    usage: STViewer.py [-h] GeneName  
 
-positional arguments:  
-  GeneName    The name of the gene whom you wish to view  
+    positional arguments:  
+      GeneName    The name of the gene whom you wish to view  
 
-optional arguments:  
-  -h, --help  show this help message and exit  
+    optional arguments:  
+      -h, --help  show this help message and exit  
 
 
 
