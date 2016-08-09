@@ -46,9 +46,11 @@ The output of SuperTranscript is a fasta file and two annotation files (.gff). T
 
 # Code Example
 
+The files used in this example are find in the Examples folder of the repository.
+
 **Producing a SuperTranscript**
 
-    python Ribbon.py Genome.fasta Clusters.txt
+    python Ribbon.py Example_genome.fasta clusters.txt
 
 Where _Genome.fasta_ if a fasta file which contains all the transcripts in all the genes/clusters you wish to construct a SueprTranscript for. _Clusters.txt_ is a text file containing a two tab separated columns containing the transcript/contig name in the first column and the cluster/gene name in the second column (as is the output of Corset).
 
@@ -100,7 +102,7 @@ This will load igv (if you have it installed), then one simply has to load the S
 
 Another function which the Ribbon package includes is to view for a given gene the coverage of each transcript on the SuperTranscript.
 
-    python STViewer.py GeneName
+    python STViewer.py GeneA
 
     usage: STViewer.py [-h] GeneName  
 
