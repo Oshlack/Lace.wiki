@@ -73,7 +73,10 @@ To get the help options simply type:
                     4)  
       --alternate, -aa  Create alternate annotations and create metrics on success  
                     of SuperTranscript Building  
-      --clear, -c       Clear intermediate files after processing  
+      --clear, -c       Clear intermediate files after processing
+      --maxTran MAXTRAN  Set a maximum for the number of transcripts from a
+                     cluster to be included for building the SuperTranscript
+                     (default=50).  
 
 
 Note: By default all the fasta files and psl files required for the BLAT pair-wise allignment will be produced in the folder where your cluster mapping text file is.  
