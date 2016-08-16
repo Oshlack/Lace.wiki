@@ -14,7 +14,8 @@ There are two pre-requisites for Ribbon:
 2. BLAT v.35 (Download zip file and install as per README - https://users.soe.ucsc.edu/~kent/src/).
 
 
-**Annotations**
+**Annotations**  
+
 Additionally, **Ribbon** can provide two complementary annotations of these SuperTranscripts:
 
 **1)** An annotation by **Blocks** which are defined by matched overlapping parts of two or more of the contigs which build the  **SuperTranscript**, these are non-diverging paths on the graph. These **SuperBlocks** are thought of as exon like structures, in reality they can include fewer or greater number of bases than one exon from annotated genome.  
