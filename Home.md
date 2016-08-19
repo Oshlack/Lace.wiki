@@ -1,5 +1,6 @@
-[[https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/Ribbon.png]]
-
+<p align="center">
+<img src=https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/Ribbon.png height=300 />  
+</p>
 Welcome to the Ribbon wiki!
 
 The aim of this wiki is to provide the user a brief explanation of this tool and how to use it.
