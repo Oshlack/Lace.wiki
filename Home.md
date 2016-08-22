@@ -1,5 +1,5 @@
 <p align="center">
-<img src=https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/Ribbon.png height=300 />  
+<img src=https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/Ribbon.png height=200 />  
 </p>
 Welcome to the Ribbon wiki!
 
