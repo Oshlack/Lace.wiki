@@ -88,4 +88,4 @@ Another function which the Ribbon package includes is to view for a given gene t
       -h, --help  show this help message and exit  
 
 Outputs:  
--Visualise.pdf - A pdf displaying the transcript coverage to the SuperTranscript.
+- Visualise.pdf - A pdf displaying the transcript coverage to the SuperTranscript.
