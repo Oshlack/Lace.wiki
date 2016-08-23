@@ -14,7 +14,6 @@ This runs in parallel mode (each gene can be run as a separate stand alone threa
 
 To get the help options simply type:  
     python Ribbon.py --help
-
     usage: Ribbon.py [-h] [--cores CORES] [--alternate] [--clear]
                  GenomeFile ClusterFile  
 
