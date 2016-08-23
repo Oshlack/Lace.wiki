@@ -8,6 +8,8 @@ The files used in this example are find in the Examples folder of the repository
 
 Where _Genome.fasta_ if a fasta file which contains all the transcripts for all the genes/clusters you wish to construct a SueprTranscript for. _Clusters.txt_ is a text file containing two tab separated columns containing the transcript/contig name in the first column and the cluster/gene name in the second column (as is the output of Corset).
 
+In this example, there are two mock genes (A and B) which each are expressed by two different transcripts.
+
 This runs in parallel mode (each gene can be run as a separate stand alone thread).
 
 To get the help options simply type:  
