@@ -58,9 +58,10 @@ The files used in this example are find in the Examples folder of the repository
 
 **Producing a SuperTranscript**
 
-    python Ribbon.py Example/Example_genome.fasta Example/clusters.txt
+    mkdir Test #Make Output directory
+    python Ribbon.py Example/Example_genome.fasta Example/clusters.txt -o Test
 
-Where _Genome.fasta_ if a fasta file which contains all the transcripts in all the genes/clusters you wish to construct a SueprTranscript for. _Clusters.txt_ is a text file containing a two tab separated columns containing the transcript/contig name in the first column and the cluster/gene name in the second column (as is the output of Corset).
+Where _Genome.fasta_ if a fasta file which contains all the transcripts for all the genes/clusters you wish to construct a SueprTranscript for. _Clusters.txt_ is a text file containing two tab separated columns containing the transcript/contig name in the first column and the cluster/gene name in the second column (as is the output of Corset).
 
 This runs in parallel mode (each gene can be run as a separate stand alone thread).
 
@@ -81,17 +82,30 @@ To get the help options simply type:
                     4)  
       --alternate, -aa  Create alternate annotations and create metrics on success  
                     of SuperTranscript Building  
-      --clear, -c       Clear intermediate files after processing
       --maxTran MAXTRAN  Set a maximum for the number of transcripts from a
                      cluster to be included for building the SuperTranscript
-                     (default=50).  
+                     (default=50). 
+      --outputDir OUTPUTDIR, -o OUTPUTDIR
+                        Output Directory
 
+Note: By default all the fasta files and psl files required for the BLAT pair-wise allignment will be produced in the folder where your run in if not specified otherwise.   
 
-Note: By default all the fasta files and psl files required for the BLAT pair-wise allignment will be produced in the folder where your cluster mapping text file is.  
+The outputs of this script are:  
+- A .fasta file containing all transcripts for each gene.  
+- A .psl containing the pairwise alignment of all transcripts by blat per gene.  
+- SuperDuper.fasta containing the SuperTranscript sequence per gene.  
+- SuperDuper.gff The annotation for each SuperTranscript obtained from the overlap graph.
+- SuperDuperTrans.gff The annotation of the transcripts on the SuperTranscript [Optional - if --alternate flag invoked]  
+- LogOut.pdf A pdf documenting various metrics for assessing the quality of the SuperTranscript construction. [Optional]  
 
 **Extracting the annotation of transcripts against the SuperTranscript**
 
-    python Checker.py SuperDuper.fasta
+Move into output directory:
+    mv Test
+
+Make the alternate annotation (if not called as flag in original ribbon running):
+
+    python ../Checker.py SuperDuper.fasta
 
     usage: Checker.py [-h] [--cores CORES] SuperFile  
 
@@ -101,7 +115,12 @@ Note: By default all the fasta files and psl files required for the BLAT pair-wi
 
     optional arguments:  
       -h, --help     show this help message and exit   
-      --cores CORES  The number of cores you wish to run the job on (default = 4)  
+      --cores CORES  The number of cores you wish to run the job on (default = 1)  
+
+Outputs:
+- SuperDuperTrans.gff The annotation of the transcripts on the SuperTranscript [Optional - if --alternate flag invoked]
+- LogOut.pdf A pdf documenting various metrics for assessing the quality of the SuperTranscript construction.  
+
 
 **IGV viewer**
 
@@ -111,9 +130,9 @@ This will load igv (if you have it installed), then one simply has to load the S
 
 **Viewing transcript coverage on SuperTranscript**
 
-Another function which the Ribbon package includes is to view for a given gene the coverage of each transcript on the SuperTranscript.
+Another function which the Ribbon package includes is to view for a given gene the coverage of each transcript on the SuperTranscript. To run this script make sure to be in the same directory as SuperDuper.fasta.
 
-    python STViewer.py GeneA
+    python ../STViewer.py GeneA
 
     usage: STViewer.py [-h] GeneName  
 
@@ -123,7 +142,8 @@ Another function which the Ribbon package includes is to view for a given gene t
     optional arguments:  
       -h, --help  show this help message and exit  
 
-
+Outputs:  
+-Visualise.pdf - A pdf displaying the transcript coverage to the SuperTranscript.
 
 # A suggested pipeline for deNovo assembled non-model organisms
 
