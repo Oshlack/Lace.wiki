@@ -1,7 +1,25 @@
-There are two pre-requisites for Ribbon:
+**Step 1**
+Download the Ribbon software:
 
-1. Anaconda for python3 (which will come with all necessary python packages) - https://www.continuum.io/downloads. 
-2. BLAT v.35 (Download zip file and install as per README - https://users.soe.ucsc.edu/~kent/src/).
+If you are a git user: git clone https://github.com/Quarkins/SuperTranscript.git
+(If not simply download straight from github)
+
+** STEP 2 : EASY MODE **
+Once you have cloned/downloaded the Ribbon software:
+    cd SuperTranscript
+    conda env create environment.yml 
+    source activate ribbon
+
+If you are not currently a python user, but want python and all (this is a large amount) of its most useful scientific packages. Download Anaconda (https://www.continuum.io/downloads)  
+
+Alternatively if you just want a light-weight python package manager and don't need all the python packages:
+http://conda.pydata.org/miniconda.html [RECOMMENDED for non-python users]  
+
+** STEP 2 : LESS EASY MODE **
+
+Enusre you have the pre-requisites:  
+  1. python 3 (and the necessary packages below)
+  2. BLAT v.35 (Download zip file and install as per README - https://users.soe.ucsc.edu/~kent/src/).
 
 Optionally for BLAT:
 If using OSX and have homebrew setup:
@@ -9,8 +27,9 @@ If using OSX and have homebrew setup:
 If you have conda setup:
     conda install --channel hhtps://conda.anaconda.org/bioconda blat
 
-If you do not want to install anaconda or have another package manager for python. The packages you will require apart from python3 are (any version compatible with python3):
+The packages you will require apart from python3 are (any version compatible with python3):
 - pandas  
 - networkx  
 - numpy
 - matplotlib
+
