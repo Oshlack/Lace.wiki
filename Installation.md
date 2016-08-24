@@ -1,10 +1,11 @@
-**Step 1**
+**STEP 1**  
 Download the Ribbon software:
 
 If you are a git user: git clone https://github.com/Quarkins/SuperTranscript.git
 (If not simply download straight from github)
 
-** STEP 2 : EASY MODE **
+**STEP 2 : EASY MODE**  
+
 Once you have cloned/downloaded the Ribbon software:
     cd SuperTranscript
     conda env create environment.yml 
@@ -15,7 +16,7 @@ If you are not currently a python user, but want python and all (this is a large
 Alternatively if you just want a light-weight python package manager and don't need all the python packages:
 http://conda.pydata.org/miniconda.html [RECOMMENDED for non-python users]  
 
-** STEP 2 : LESS EASY MODE **
+**STEP 2 : LESS EASY MODE**
 
 Enusre you have the pre-requisites:  
   1. python 3 (and the necessary packages below)
