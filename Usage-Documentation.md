@@ -4,7 +4,7 @@ The files used in this example are find in the Examples folder of the repository
 **Producing a SuperTranscript**
 
     mkdir Test #Make Output directory
-    python Ribbon.py Example/Example_genome.fasta Example/clusters.txt -a-o Test
+    python Ribbon.py Example/Example_genome.fasta Example/clusters.txt -a -o Test
 
 Where _Genome.fasta_ if a fasta file which contains all the transcripts for all the genes/clusters you wish to construct a SueprTranscript for. _Clusters.txt_ is a text file containing two tab separated columns containing the transcript/contig name in the first column and the cluster/gene name in the second column (as is the output of Corset).
 
