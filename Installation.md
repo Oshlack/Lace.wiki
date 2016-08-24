@@ -1,7 +1,7 @@
 **STEP 1**  
 Download the Ribbon software:
 
-If you are a git user: git clone https://github.com/Quarkins/SuperTranscript.git
+If you are a git user: git clone https://github.com/Quarkins/SuperTranscript.git    
 (If not simply download straight from github)
 
 **STEP 2 : EASY MODE**  
