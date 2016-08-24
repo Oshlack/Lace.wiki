@@ -4,7 +4,7 @@ The files used in this example are find in the Examples folder of the repository
 **Producing a SuperTranscript**
 
     mkdir Test #Make Output directory
-    python Ribbon.py Example/Example_genome.fasta Example/clusters.txt -o Test
+    python Ribbon.py Example/Example_genome.fasta Example/clusters.txt -a-o Test
 
 Where _Genome.fasta_ if a fasta file which contains all the transcripts for all the genes/clusters you wish to construct a SueprTranscript for. _Clusters.txt_ is a text file containing two tab separated columns containing the transcript/contig name in the first column and the cluster/gene name in the second column (as is the output of Corset).
 
@@ -26,7 +26,7 @@ To get the help options simply type:
       -h, --help        show this help message and exit  
       --cores CORES     The number of cores you wish to run the job on (default =  
                     4)  
-      --alternate, -aa  Create alternate annotations and create metrics on success  
+      --alternate, -a  Create alternate annotations and create metrics on success  
                     of SuperTranscript Building  
       --maxTran MAXTRAN  Set a maximum for the number of transcripts from a
                      cluster to be included for building the SuperTranscript
@@ -45,6 +45,8 @@ The outputs of this script are:
 - LogOut.pdf A pdf documenting various metrics for assessing the quality of the SuperTranscript construction. [Optional]  
 
 **Extracting the annotation of transcripts against the SuperTranscript**
+
+If one did not originally create the alternate annotation by calling flag --alternate in the previous step, one can easily create this afterwards. Simply
 
 Move into output directory:
     mv Test
