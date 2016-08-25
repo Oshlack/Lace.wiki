@@ -7,7 +7,7 @@ If you are a git user:
 (If not simply download straight from github)
 
 **STEP 2 : EASY MODE**  
-
+If you have conda/anaconda installed (or wish to do so, see below)
 Once you have cloned/downloaded the Ribbon software:
 
     cd SuperTranscript
