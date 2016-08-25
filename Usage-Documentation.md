@@ -92,3 +92,7 @@ Another function which the Ribbon package includes is to view for a given gene t
 
 Outputs:  
 - Visualise.pdf - A pdf displaying the transcript coverage to the SuperTranscript.
+
+<p align="center">
+<img src=https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/Visualise.png height=200 />  
+</p>
