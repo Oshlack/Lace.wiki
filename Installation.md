@@ -27,8 +27,10 @@ Enusre you have the pre-requisites:
 
 Optionally for BLAT:
 If using OSX and have homebrew setup:
+
     brew install homebrew/science/blat 
 If you have conda setup:
+
     conda install --channel hhtps://conda.anaconda.org/bioconda blat
 
 The packages you will require apart from python3 are (any version compatible with python3):
