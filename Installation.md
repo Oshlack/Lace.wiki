@@ -25,7 +25,7 @@ Enusre you have the pre-requisites:
   1. python 3 (and the necessary packages below)
   2. BLAT v.35 (Download zip file and install as per README - https://users.soe.ucsc.edu/~kent/src/).
 
-Optionally for BLAT:
+Optionally for BLAT:  
 If using OSX and have homebrew setup:
 
     brew install homebrew/science/blat 
