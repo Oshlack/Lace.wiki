@@ -96,3 +96,15 @@ Outputs:
 <p align="center">
 <img src=https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/Vis.png height=400 />  
 </p>
+
+
+**Creating Splice Block Annotation**
+
+In order to create this annotation one has to have mapped the reads back to the SuperTranscript already. In order to make this annotation one requires a splice aware mapper, i typically use STAR since it outputs the splice junctions in a handy tab delimited file. The little script i made to construct the Splice Blocks is called _Mobius_ and it requires to inputs:  
+ - SJ.out.tab (delimited output from STAR for splice junctions)  
+ - SuperDuper.fasta (The fasta file containing sequence for the constructed SuperTranscripts)
+
+The code to produce the splice block annotation:  
+ 
+    python Mobius.py SJ.out.tab SuperDuper.fasta  
+Output: Spliced.gtf (the annotation file based off of splice blocks)
