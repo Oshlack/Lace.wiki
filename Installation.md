@@ -9,6 +9,7 @@ If you are a git user:
 **STEP 2 : EASY MODE**  
 
 Once you have cloned/downloaded the Ribbon software:
+
     cd SuperTranscript
     conda env create environment.yml 
     source activate ribbon
