@@ -94,5 +94,5 @@ Outputs:
 - Visualise.pdf - A pdf displaying the transcript coverage to the SuperTranscript.
 
 <p align="center">
-<img src=https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/Visualise.png height=200 />  
+<img src=https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/Vis.png height=400 />  
 </p>
