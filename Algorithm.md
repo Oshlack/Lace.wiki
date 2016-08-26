@@ -17,6 +17,6 @@ For each gene (or defined cluster):
 **6)** Extract the annotations (both SuperBlock style and transcript style)  
 
 Example of a cycle break:
-
+<p align="center">
 [[https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/CycleBreak.png]]
-
+</p>
