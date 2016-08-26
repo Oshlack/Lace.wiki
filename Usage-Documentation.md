@@ -13,6 +13,7 @@ In this example, there are two mock genes (A and B) which each are expressed by 
 This runs in parallel mode (each gene can be run as a separate stand alone thread).
 
 To get the help options simply type:  
+
     python Ribbon.py --help
     usage: Ribbon.py [-h] [--cores CORES] [--alternate] [--clear]
                  GenomeFile ClusterFile  
@@ -46,7 +47,7 @@ The outputs of this script are:
 
 **Extracting the annotation of transcripts against the SuperTranscript**
 
-If one did not originally create the alternate annotation by calling flag --alternate in the previous step, one can easily create this afterwards. Simply
+If one did not originally create the alternate annotation by calling flag --alternate [-a] in the previous step, one can easily create this afterwards. Simply
 
 Move into output directory:
     mv Test
