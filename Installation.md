@@ -4,11 +4,12 @@ Download the Ribbon software:
 If you are a git user:
 
     git clone https://github.com/Quarkins/SuperTranscript.git    
+
 (If not simply download straight from github)
 
 **STEP 2 : EASY MODE**  
-If you have conda/anaconda installed (or wish to do so, see below)
-Once you have cloned/downloaded the Ribbon software:
+If you have conda/anaconda installed (or wish to do so - recommended - see below)
+Once you have the Ribbon software:
 
     cd SuperTranscript
     conda env create environment.yml 
@@ -17,7 +18,7 @@ Once you have cloned/downloaded the Ribbon software:
 If you are not currently a python user, but want python and all (this is a large amount) of its most useful scientific packages. Download Anaconda (https://www.continuum.io/downloads)  
 
 Alternatively if you just want a light-weight python package manager and don't need all the python packages:
-http://conda.pydata.org/miniconda.html [RECOMMENDED for non-python users]  
+http://conda.pydata.org/miniconda.html [**RECOMMENDED** for non-python users]  
 
 **STEP 2 : LESS EASY MODE**
 
