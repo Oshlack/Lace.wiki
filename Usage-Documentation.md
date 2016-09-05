@@ -4,7 +4,7 @@ The files used in this example are find in the Examples folder of the repository
 **Producing a SuperTranscript**
 
     mkdir Test #Make Output directory
-    python Ribbon.py Example/Example_genome.fasta Example/clusters.txt -a -o Test
+    python Lace.py Example/Example_genome.fasta Example/clusters.txt -a -o Test
 
 Where _Genome.fasta_ if a fasta file which contains all the transcripts for all the genes/clusters you wish to construct a SueprTranscript for. _Clusters.txt_ is a text file containing two tab separated columns containing the transcript/contig name in the first column and the cluster/gene name in the second column (as is the output of Corset).
 
@@ -14,8 +14,8 @@ This runs in parallel mode (each gene can be run as a separate stand alone threa
 
 To get the help options simply type:  
 
-    python Ribbon.py --help
-    usage: Ribbon.py [-h] [--cores CORES] [--alternate] [--clear]
+    python Lace.py --help
+    usage: Lace.py [-h] [--cores CORES] [--alternate] [--clear]
                  GenomeFile ClusterFile  
 
     positional arguments:  
@@ -52,7 +52,7 @@ If one did not originally create the alternate annotation by calling flag --alte
 Move into output directory:
     mv Test
 
-Make the alternate annotation (if not called as flag in original ribbon running):
+Make the alternate annotation (if not called as flag in original lace running):
 
     python ../Checker.py SuperDuper.fasta
 
@@ -79,7 +79,7 @@ This will load igv (if you have it installed), then one simply has to load the S
 
 **Viewing transcript coverage on SuperTranscript**
 
-Another function which the Ribbon package includes is to view for a given gene the coverage of each transcript on the SuperTranscript. To run this script make sure to be in the same directory as SuperDuper.fasta.
+Another function which the lace package includes is to view for a given gene the coverage of each transcript on the SuperTranscript. To run this script make sure to be in the same directory as SuperDuper.fasta.
 
     python ../STViewer.py GeneA
 
