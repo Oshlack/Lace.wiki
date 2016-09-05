@@ -1,5 +1,5 @@
 **STEP 1**  
-Download the Ribbon software:
+Download the Lace software:
 
 If you are a git user:
 
@@ -9,11 +9,11 @@ If you are a git user:
 
 **STEP 2 : EASY MODE**  
 If you have conda/anaconda installed (or wish to do so - recommended - see below)
-Once you have the Ribbon software:
+Once you have the Lace software:
 
     cd SuperTranscript
     conda env create environment.yml 
-    source activate ribbon
+    source activate lace
 
 If you are not currently a python user, but want python and all (this is a large amount) of its most useful scientific packages. Download Anaconda (https://www.continuum.io/downloads)  
 
