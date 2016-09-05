@@ -1,5 +1,5 @@
 **Annotations**  
-Additionally, **Ribbon** can provide three complementary annotations of these SuperTranscripts:
+Additionally, **Lace** can provide three complementary annotations of these SuperTranscripts:
 
 **1)** Annotation by **Blocks**: blocks are defined by matched overlapping parts of two or more of the transcripts which build the  **SuperTranscript**, these are non-diverging paths on the graph. These blocks are thought of as _exon-like_ structures, in reality they can include fewer or greater number of bases than one exon from annotated genome.  
    
