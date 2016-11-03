@@ -16,10 +16,10 @@ To get the help options simply type:
 
     python Lace.py --help
     usage: Lace.py [-h] [--cores CORES] [--alternate] [--clear]
-                 GenomeFile ClusterFile  
+                 TranscriptFile ClusterFile  
 
     positional arguments:  
-      GenomeFile        The name of the fasta file containing all transcripts  
+      TranscriptFile        The name of the fasta file containing all transcripts  
       ClusterFile       The name of the text file with the transcript to cluster
                     mapping  
 
