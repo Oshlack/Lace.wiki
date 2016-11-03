@@ -3,7 +3,7 @@ Download the Lace software:
 
 If you are a git user:
 
-    git clone https://github.com/Quarkins/SuperTranscript.git    
+    git clone https://github.com/Oshlack/Lace.git    
 
 (If not simply download straight from github)
 
