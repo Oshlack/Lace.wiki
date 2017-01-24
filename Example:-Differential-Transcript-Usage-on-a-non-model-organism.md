@@ -1,10 +1,10 @@
-1. #Introudction
+#Introudction
 
 On this wiki page, the aim is to go through how a differential transcript usage analysis of a non-model organism might look like from start to finish.  
 
 If you don't want to go into the gruesome details, here is the short summary of what to do.
 
-**Quick Overview: **
+**Quick Overview:**
 
 1. DeNovo assemble raw reads into contigs (e.g with Trinity)
 2. Cluster contigs (e.g. with Corset)
