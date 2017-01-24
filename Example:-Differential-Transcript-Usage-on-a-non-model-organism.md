@@ -2,6 +2,18 @@
 
 On this wiki page, the aim is to go through how a differential transcript usage analysis of a non-model organism might look like from start to finish.  
 
+If you don't want to go into the gruesome details, here is the short summary of what to do.
+
+**Quick Overview: **
+
+1) DeNovo assemble raw reads into contigs (e.g with Trinity)
+2) Cluster contigs (e.g. with Corset)
+3) Construct superTranscripts (e.g with Lace)
+4) Map reads to superTranscriptome (e.g. with STAR)
+5) Count reads per exon/block feature (e.g. with featureCounts)
+6) Run DTU analysis on counts.txt (e.g. DexSeq2 or diffSplice packages)
+
+
 #Step 1: Get the data
 
 There are not many public datasets with non-model organisms with alternative transcript usage, this particular dataset is for an experiment on a Goat comparing controls to starved goats.
