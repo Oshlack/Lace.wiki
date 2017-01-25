@@ -7,7 +7,7 @@ If you don't want to read the details but just want the recipe for making a tast
 ##Quick Overview
 1. De Novo assembled reads into contigs (For example with [Trinity](https://github.com/trinityrnaseq/trinityrnaseq) or [Canu](https://github.com/marbl/canu) )
 
-2. Cluster contigs (For examples with [RapClust](https://github.com/COMBINE-lab/RapClust) or Corset [https://github.com/Oshlack/Corset/wiki] )
+2. Cluster contigs (For examples with [RapClust](https://github.com/COMBINE-lab/RapClust) or [Corset] (https://github.com/Oshlack/Corset/wiki) )
 
 3. Weave together superTranscripts with Lace
 
@@ -38,10 +38,12 @@ Using Salmon or Sailfish one can index the transcriptome and pseudoalign using t
 ##Step 2b - RapClust Time
 
 Now because (at the current time of writing) the latest binary version of salmon is not 100% compatible with RapClust we need to rename the folder aux_info -> aux, furthermore we need to ensure we are using python 2.7 since that is what RapClust was written in.
+
     mv transcripts_quant/aux_info/ transcripts_quant/aux
     
 In order to run RapClust one should provide a config.yaml file with details on the samples conditions and output directory, for a single sample as we have this is easy.
 config.yaml
+
     conditions:
         -Control
     samples:
@@ -50,11 +52,13 @@ config.yaml
 outdir: canu_rapclust
 
 Now we can cluster! Hooray! (In a python 2.7 environment)
+
     RapClust --config config.yaml    
 
 #Step 3 - Construct superTranscriptome
 
 Now we can use out trusty lace to construct a superTranscript per cluster. But first in order to do so we need to collate the cluster info from RapClust into the right format for Lace, I made a quick script to do that:
+
     python CollateClusters.py   canu_rapclust/mag.clust 
 
 The script contains:
