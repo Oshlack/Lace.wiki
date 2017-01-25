@@ -1,4 +1,4 @@
-#Introudction
+#Introduction
 
 On this wiki page, the aim is to go through how a differential transcript usage analysis of a non-model organism might look like from start to finish.  
 
