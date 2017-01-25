@@ -62,6 +62,7 @@ Now we can use out trusty lace to construct a superTranscript per cluster. But f
     python CollateClusters.py   canu_rapclust/mag.clust 
 
 The script contains:
+
     import sys
     if(len(sys.argv) <2):
         print("Require cluster output file from RapClust")
@@ -81,6 +82,7 @@ The script contains:
     fout.close()
 
 Now run Lace: <Lace Requires Python3 so you will have to switch environments, this is easy with something like conda>
+
     mkdir Laced
     python Lace.py MCF7.contigs.fasta clusters.txt -o Laced
 
