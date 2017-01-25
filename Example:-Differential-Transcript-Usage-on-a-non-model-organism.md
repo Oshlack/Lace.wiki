@@ -102,6 +102,7 @@ This is necessary for the clustering which we will do later with Corset. Here we
 #Step 4: Create your superTranscripts using Lace
 
 Here we now have DeNovo assembled contigs, _Trinity.fasta_ from our raw reads as well as a _clusters.txt_ file with information about how the contigs cluster together. These are our inputs to Lace.
+
     mkdir GoatLace
     python Lace.py Trinity.fasta clusters.txt -o GoatLace/
 
