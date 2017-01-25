@@ -11,7 +11,7 @@ If you don't want to read the details but just want the recipe for making a tast
 
 3. Weave together superTranscripts with Lace
 
-4. Visualise in IGV or make a figure with STViewer (part of the Lace suite)
+4. Visualise clusters with STViewer (part of the Lace suite)
 
 #Step 1 - De Novo Assembly
 
@@ -49,7 +49,7 @@ config.yaml
     samples:
         -Control:
             - transcripts_quant
-outdir: canu_rapclust
+    outdir: canu_rapclust
 
 Now we can cluster! Hooray! (In a python 2.7 environment)
 
