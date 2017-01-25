@@ -6,12 +6,12 @@ If you don't want to go into the gruesome details, here is the short summary of 
 
 **Quick Overview:**
 
-1. DeNovo assemble raw reads into contigs (e.g with Trinity)
-2. Cluster contigs (e.g. with Corset)
+1. DeNovo assemble raw reads into contigs (e.g with [Trinity](https://github.com/trinityrnaseq/trinityrnaseq))
+2. Cluster contigs (e.g. with [Corset](https://github.com/Oshlack/Corset/wiki))
 3. Construct superTranscripts (e.g with Lace)
-4. Map reads to superTranscriptome (e.g. with STAR)
-5. Count reads per exon/block feature (e.g. with featureCounts)
-6. Run DTU analysis on counts.txt (e.g. DexSeq2 or diffSplice packages)
+4. Map reads to superTranscriptome (e.g. with [STAR](https://github.com/alexdobin/STAR))
+5. Count reads per exon/block feature (e.g. with [featureCounts](http://bioinf.wehi.edu.au/featureCounts/))
+6. Run DTU analysis on counts.txt (e.g. [DexSeq2](http://www.bioconductor.org/packages/2.10/bioc/html/DEXSeq.html) or diffSplice in [limma](https://bioconductor.org/packages/release/bioc/html/limma.html) packages)
 
 
 #Step 1: Get the data
