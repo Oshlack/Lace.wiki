@@ -42,8 +42,11 @@ We just download three samples of each condition from SRA:
 
 [Alternatively]
 Rather than clustering with Corset one could use the clustering already done in the Trinity step previous (Where each contig is assigned a cluster and the fasta files are given as TRINITY_<contig_id>_<cluster_id>. I made a little script to produce the clusters.txt file need by Lace by extracting contig and cluster name from the Trinity.fasta output. 
-Simply run: python Extract_Trinity_Cluster.py
-**Extract_Trinity_Cluster.py: **
+Simply run: 
+
+    python Extract_Trinity_Cluster.py Trinity.fasta
+
+__Extract_Trinity_Cluster.py:__
 
     import sys
     if(len(sys.argv) < 2):
