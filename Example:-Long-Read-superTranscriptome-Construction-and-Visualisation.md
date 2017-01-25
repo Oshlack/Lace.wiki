@@ -17,6 +17,8 @@ If you don't want to read the details but just want the recipe for making a tast
 
 Here we use Canu which specialise in Long Read data genome assembly, but we could have just as easily used Trinity but we already go through how to use Trinity in another tutorial, so it is good to promote other excellent tools.
 
+N.B. You can download this play dataset [here](https://github.com/PacificBiosciences/DevNet/wiki/IsoSeq-Human-MCF7-Transcriptome)
+
      canu \
      -p MCF7 -d MCF7-pac \
      genomeSize=3000m \
