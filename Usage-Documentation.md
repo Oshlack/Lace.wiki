@@ -2,11 +2,11 @@
 The files used in this example are find in the Examples folder of the repository.
 
 **Producing a SuperTranscript**
-
-    mkdir Test #Make Output directory
+    #Make Output directory
+    mkdir Test 
     python Lace.py Example/Example_genome.fasta Example/clusters.txt -a -o Test
 
-Where _Genome.fasta_ if a fasta file which contains all the transcripts for all the genes/clusters you wish to construct a SueprTranscript for. _Clusters.txt_ is a text file containing two tab separated columns containing the transcript/contig name in the first column and the cluster/gene name in the second column (as is the output of Corset).
+Where _Genome.fasta_ is a fasta file which contains all the transcripts for all the genes/clusters you wish to construct a SuperTranscript for, _Clusters.txt_ is a text file containing two tab separated columns containing the transcript/contig name in the first column and the cluster/gene name in the second column (as is the output of Corset).
 
 In this example, there are two mock genes (A and B) which each are expressed by two different transcripts.
 
@@ -15,7 +15,7 @@ This runs in parallel mode (each gene can be run as a separate stand alone threa
 To get the help options simply type:  
 
     python Lace.py --help
-    usage: Lace.py [-h] [--cores CORES] [--alternate] [--clear]
+    usage: Lace.py [-h] [--cores CORES] [--alternate] [--tidy]
                  TranscriptFile ClusterFile  
 
     positional arguments:  
@@ -25,17 +25,19 @@ To get the help options simply type:
 
     optional arguments:  
       -h, --help        show this help message and exit  
-      --cores CORES     The number of cores you wish to run the job on (default =  
-                    4)  
+      --cores CORES     The number of cores you wish to run the job on (default = 4)  
       --alternate, -a  Create alternate annotations and create metrics on success  
-                    of SuperTranscript Building  
+                    of SuperTranscript Building
+      --tidy, -t      Move intermediate fasta files into folder: SuperFiles
+                        after running  
       --maxTran MAXTRAN  Set a maximum for the number of transcripts from a
                      cluster to be included for building the SuperTranscript
                      (default=50). 
       --outputDir OUTPUTDIR, -o OUTPUTDIR
                         Output Directory
+      
 
-Note: By default all the fasta files and psl files required for the BLAT pair-wise allignment will be produced in the folder where your run in if not specified otherwise.   
+Note: By default all the fasta files and psl files required for the BLAT pair-wise alignment will be produced in the folder where your run in if not specified otherwise.   
 
 The outputs of this script are:  
 - A .fasta file containing all transcripts for each gene.  
