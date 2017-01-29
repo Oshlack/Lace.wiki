@@ -86,16 +86,13 @@ Another function which the lace package includes is to view for a given gene the
     
     python ../STViewer.py SuperFiles/GeneA.fasta
 
-    usage: STViewer.py [-h] GeneName  
+    usage: STViewer.py  GeneFile 
 
     positional arguments:  
-      GeneName    The fasta file for the gene you wish to view  
-
-    optional arguments:  
-      -h, --help  show this help message and exit  
+      GeneFile    The fasta file for the gene you wish to view  
 
 Outputs:  
-- Visualise.pdf - A pdf displaying the transcript coverage to the SuperTranscript.
+- GeneView.pdf - A pdf displaying the transcript coverage to the SuperTranscript.
 
 <p align="center">
 <img src=https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/Vis.png height=400 />  
@@ -111,4 +108,5 @@ In order to create this annotation one has to have mapped the reads back to the 
 The code to produce the splice block annotation:  
  
     python Mobius.py SJ.out.tab SuperDuper.fasta  
+
 Output: Spliced.gtf (the annotation file based off of splice blocks)
