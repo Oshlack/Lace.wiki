@@ -51,7 +51,8 @@ The outputs of this script are:
 If one did not originally create the alternate annotation by calling flag --alternate [-a] in the previous step, one can easily create this afterwards. Simply
 
 Move into output directory:
-    mv Test
+
+    cd Test
 
 Make the alternate annotation (if not called as flag in original lace running):
 
@@ -82,12 +83,13 @@ This will load igv (if you have it installed), then one simply has to load the S
 
 Another function which the lace package includes is to view for a given gene the coverage of each transcript on the SuperTranscript. To run this script make sure to be in the same directory as SuperDuper.fasta.
 
-    python ../STViewer.py GeneA
+    
+    python ../STViewer.py SuperFiles/GeneA.fasta
 
     usage: STViewer.py [-h] GeneName  
 
     positional arguments:  
-      GeneName    The name of the gene whom you wish to view  
+      GeneName    The fasta file for the gene you wish to view  
 
     optional arguments:  
       -h, --help  show this help message and exit  
