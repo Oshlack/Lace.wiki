@@ -93,4 +93,4 @@ Now run Lace: <Lace Requires Python3 so you will have to switch environments, th
 Now say we want to visualise how the contigs build up the superTranscripts, we can use STViewer.py to take a peek at Cluster2:
 
     cd Laced
-    python /mnt/storage/anthonyh/Lace/STViewer.py Cluster2
+    python STViewer.py Cluster2.fasta
