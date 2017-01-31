@@ -171,3 +171,5 @@ __voom_diff.R:__
 
     #Plot Splice [OPTIONAL]
     plotSplice(ex) #Plots the top gene
+
+[[https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/Top_Cluster.png]]
