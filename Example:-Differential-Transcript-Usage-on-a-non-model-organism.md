@@ -7,7 +7,7 @@ If you don't want to go into the gruesome details, here is the short summary of 
 **Quick Overview:**
 
 1. DeNovo assemble raw reads into contigs (e.g with [Trinity](https://github.com/trinityrnaseq/trinityrnaseq))
-2. Cluster contigs (e.g. with [Corset](https://github.com/Oshlack/Corset/wiki))
+2. Cluster contigs (e.g. with [Corset](https://github.com/Oshlack/Corset/wiki) or [RapClust](https://github.com/COMBINE-lab/RapClust))
 3. Construct superTranscripts (e.g with Lace)
 4. Map reads to superTranscriptome (e.g. with [STAR](https://github.com/alexdobin/STAR))
 5. Count reads per exon/block feature (e.g. with [featureCounts](http://bioinf.wehi.edu.au/featureCounts/))
@@ -16,27 +16,17 @@ If you don't want to go into the gruesome details, here is the short summary of 
 
 #Step 1: Get the data
 
-There are not many public datasets with non-model organisms with alternative transcript usage, this particular dataset is for an experiment on a Goat comparing controls to starved goats.
-
-We just download three samples of each condition from SRA:
-
-    fastq-dump --defline-seq '@$sn[_$rn]/$ri' --split-files  SRR1568102 # Healthy Goat :)
-    fastq-dump --defline-seq '@$sn[_$rn]/$ri' --split-files  SRR1568093 # Healthy Goat :)
-    fastq-dump --defline-seq '@$sn[_$rn]/$ri' --split-files  SRR1568096 # Healthy Goat :)
-
-    fastq-dump --defline-seq '@$sn[_$rn]/$ri'  --split-files  SRR1568094 # Starved Goat :(
-    fastq-dump --defline-seq '@$sn[_$rn]/$ri'  --split-files  SRR1568097 # Starved Goat :(
-    fastq-dump --defline-seq '@$sn[_$rn]/$ri'  --split-files  SRR1568101 # Starved Goat :(    
+There are not many public datasets with non-model organisms with alternative transcript usage, so for this example we will take RNA seq of drosophila melanogaster (which has known alternative splicing leading to sex determination). But we will treat it as if the genome is unknown and present the pipeline as if it were a non-model organism. The data and information on the study can be found [here](https://trace.ncbi.nlm.nih.gov/Traces/sra/?study=SRP001537). *But for this tutorial i simply took 3 random treated and 3 random untreated samples.*
 
 #Step 2: DeNovo Assemble contigs using Trinity (or some other assembly program)
 
     #Group all samples into one (this allows for a better de novo assembly)
-    cat *_1.fastq | sed 's/ HWI/\/1 HWI/g' > all_1.fastq
+    cat *.fastq | sed 's/ HWI/\/1 HWI/g' > all.fastq
 
     #Trinitise
     Trinity --max_memory 20G --CPU 16  -seqType fq --single all_1.fastq  --full_cleanup
     mv trinity_out_dir.Trinity.fasta Trinity.fasta
-    rm all_1.fastq #Remove fastq file 
+    rm all.fastq #Remove fastq file 
 
 #Step 3: Clustering with Corset (or something else)
 
@@ -77,17 +67,16 @@ This is necessary for the clustering which we will do later with Corset. Here we
     #First Index
     starindex="STAR_Trin_Index"
     mkdir $starindex
-    #N.B. Since the transcriptome is rather small we have to limit the index by (--genomeSAindexNbases to 2,4,6,8 see STAR manual)
-    STAR --runMode genomeGenerate --runThreadN 16 --genomeDir STAR_Trin_Index --genomeFastaFiles Trinity.fasta --genomeSAindexNbases 2
 
+    STAR --runMode genomeGenerate --runThreadN 16 --genomeDir STAR_Trin_Index --genomeFastaFiles Trinity.fasta --limitGenomeGenerateRAM 33000000000 #The last flag is not necessary unless the size of your genome exceeds STAR default
     #Now map each files with just a simple 1 pass
     outdir="Map_Trinity"
     mkdir $outdir
-    ls *.fastq | rev | cut -c 9- | rev | uniq > myfiles #Just get prefix to
+    ls *.fastq | rev | cut -c 7- | rev | uniq > myfiles #Just get prefix to
     for i in `cat myfiles`; do
         echo "Performing alignment on file $i"
         STAR --genomeDir $starindex \
-        --readFilesIn "$i"_1.fastq \
+        --readFilesIn "$i".fastq \
         --outFileNamePrefix $outdir/"$i" \
         --outSAMtype BAM Unsorted --runThreadN 20;
     done   
@@ -97,14 +86,13 @@ This is necessary for the clustering which we will do later with Corset. Here we
         /home/anthonyh/corset-1.05-linux64/corset -r true-stop $FILE &
     done
     wait
-    corset -g 1,1,1,1,1 -n A1,A1,A1,B1,B1 -i corset *.corset-reads #Here we pretend all samples are from the same group so that no sepeartion of clusters due to DE will take place
+    corset -g 1,1,1,1,1,1 -n A1,A1,A1,B1,B1,B1 -i corset *.corset-reads #Here we pretend all samples are from the same group so that no sepeartion of clusters due to DE will take place
 
 #Step 4: Create your superTranscripts using Lace
 
 Here we now have DeNovo assembled contigs, _Trinity.fasta_ from our raw reads as well as a _clusters.txt_ file with information about how the contigs cluster together. These are our inputs to Lace.
 
-    mkdir GoatLace
-    python Lace.py Trinity.fasta clusters.txt -o GoatLace/
+    python Lace.py Trinity.fasta clusters.txt -t --cores 16 -o FlyLace/
 
 #Step 5: Map reads to superTranscriptome using STAR
 
@@ -113,17 +101,17 @@ Now we need to map reads to the superTranscriptome, again for the examples sake 
     #First Index
     starindex="STAR_ST_Index"
     mkdir $starindex
-    #N.B. Since the transcriptome is rather small we have to limit the index by (--genomeSAindexNbases to 2,4,6,8 see STAR manual)
-    STAR --runMode genomeGenerate --runThreadN 16 --genomeDir $starindex --genomeFastaFiles GoatLace/SuperDuper.fasta --    genomeSAindexNbases 4
+
+    STAR --runMode genomeGenerate --runThreadN 16 --genomeDir $starindex --genomeFastaFiles FlyLace/SuperDuper.fasta
 
     #Now map each files with just a simple 1 pass
     outdir="Map_ST"
     mkdir $outdir
-    ls *.fastq | rev | cut -c 9- | rev | uniq > myfiles #Just get prefix to
+    ls *.fastq | rev | cut -c 7- | rev | uniq > myfiles #Just get prefix to
     for i in `cat myfiles`; do
         echo "Performing alignment on file $i"
         STAR --genomeDir $starindex \
-        --readFilesIn "$i"_1.fastq \
+        --readFilesIn "$i".fastq \
         --outFileNamePrefix $outdir/"$i" \
         --outSAMtype BAM Unsorted --runThreadN 20;
     done
@@ -134,34 +122,50 @@ As an alternate annotation strategy one can create dynamic blocks which makes a 
 
     cd Map_ST
     cat *SJ.out.tab > SJ.out.tab
-    python /mnt/storage/anthonyh/Lace/Mobius.py SJ.out.tab ../GoatLace/SuperDuper.fasta
+    python Mobius.py SJ.out.tab ../FlyLace/SuperDuper.fasta
     
 #Step 7: Sort and Index bam files [Optional]
 
 You will notice that in the STAR output i explicitly tell STAR to output the bam files as unsorted. This makes the STAR alignment faster as well as the counting of reads per feature (exon/gene) in the next step. However we need to sort and index if we want to view the bams and annotation in IGV.
 
-    #sort
-    samtools sort SRR1568093Aligned.out.bam SRR1568093Aligned.out.sorted
-    samtools sort SRR1568094Aligned.out.bam SRR1568094Aligned.out.sorted
-    samtools sort SRR1568096Aligned.out.bam SRR1568096Aligned.out.sorted
-    samtools sort SRR1568101Aligned.out.bam SRR1568101Aligned.out.sorted
-    samtools sort SRR1568102Aligned.out.bam SRR1568102Aligned.out.sorted
-
-    #index
-    samtools index SRR1568093Aligned.out.sorted.bam
-    samtools index SRR1568094Aligned.out.sorted.bam
-    samtools index SRR1568101Aligned.out.sorted.bam
-    samtools index SRR1568101Aligned.out.sorted.bam
-    samtools index SRR1568102Aligned.out.sorted.bam
 
 #Step 8: Count reads per feature
 
 So for a differential exon usage analysis we need to count how many reads per block, so we provide our SuperDuper.gff annotation file and specify to count by exon (-f) and handle double counting and reads which overlap multiple blocks (-B -O --fraction):
 
     mkdir Counts
-    featureCounts -T 20 -p -B -O --fraction -a SuperDuper.gff  -f -o Counts/counts.txt *.out.bam
+    featureCounts -T 20 -p -B -O --fraction -a Spliced.gtf  -f -o Counts/counts.txt *.out.bam
 
 #Step 9: Run your DTU pipeline
 
-Now you can run you standard DTU pipeline, i recommend DexSeq or DiffSplice in BioConductor on the counts.txt file. (_There is a DexSeq script to do a standard analysis which is supplementary to the superTranscript paper_). In this particular test dataset we don't actual find any significant DTU.
+Now you can run you standard DTU pipeline, i recommend DexSeq or DiffSplice in BioConductor on the counts.txt file. (_There is a DexSeq script to do a standard analysis which is supplementary to the superTranscript paper_). But here i will use diff Splice which from my experience is much faster but also more conservative, so perhaps explore both. There is alot more filtering/normalisation one can do with this kind of analysis, but as baseline here is my R script to run a rudimentary diff splice analysis:
 
+    library(edgeR)
+    #Read in data
+    counts <- read.table("counts.txt",header=TRUE,sep="\t")
+
+    #Define groups
+    treatment= c('1','1','1','2','2','2')
+    sample = c('1','2','3','4','5','6')
+
+    #Make DGElist and normalise
+    dx <- DGEList(counts[,c(7:12)])
+    dx<-calcNormFactors(dx,group=treatment)
+
+    #Make exon id
+    eid = paste0(counts$Chr,":",counts$Start)
+
+    #Define design matrix
+    design <- model.matrix(~treatment)
+
+    #Voom transform
+    vx <- voom(dx,design)
+    #Fit with limma
+    fx <- lmFit(vx,design)
+
+    ex <- diffSplice(fx,geneid=counts$Chr,exonid=eid)
+    res<-topSplice(ex,number="20")
+    write.table(res[,c("GeneID","P.Value","FDR")],"VoomSplice.txt",col.names = FALSE,row.names=FALSE,quote=FALSE,sep="\t")
+
+    #Plot Splice [OPTIONAL]
+    plotSplice(ex) #Plots the top gene
