@@ -139,7 +139,8 @@ So for a differential exon usage analysis we need to count how many reads per bl
 #Step 9: Run your DTU pipeline
 
 Now you can run you standard DTU pipeline, i recommend DexSeq or DiffSplice in BioConductor on the counts.txt file. (_There is a DexSeq script to do a standard analysis which is supplementary to the superTranscript paper_). But here i will use diff Splice which from my experience is much faster but also more conservative, so perhaps explore both. There is alot more filtering/normalisation one can do with this kind of analysis, but as baseline here is my R script to run a rudimentary diff splice analysis.
-__voom_diff.R__
+
+__voom_diff.R:__
 
     library(edgeR)
     #Read in data
