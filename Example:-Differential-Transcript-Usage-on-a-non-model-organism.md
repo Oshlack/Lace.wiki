@@ -172,4 +172,8 @@ __voom_diff.R:__
     #Plot Splice [OPTIONAL]
     plotSplice(ex) #Plots the top gene
 
+<p></center>
 [[https://github.com/Quarkins/SuperTranscript/blob/master/WikiFigs/Top_Cluster.png]]
+</p>
+
+The above is just one of the top 5 clusters which we observe significant DTU, the red points are the exons which have significant DTU. If one is considering an organism which is similar to another model organism species one could then use BLAT to align the cluster sequence to the model organism genome in order to ascertain which part of the genome or which genes the cluster may be similar too.
