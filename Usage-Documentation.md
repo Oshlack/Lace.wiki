@@ -54,7 +54,7 @@ Move into output directory:
 
     cd Test
 
-Make the alternate annotation (if not called as flag in original lace running):
+Make the alternate annotation (if not called as flag in original lace running (-a) this requires that you run the tool in the same directory as Superduper.fasta and the *.fasta files created for each gene):
 
     python ../Checker.py SuperDuper.fasta
 
