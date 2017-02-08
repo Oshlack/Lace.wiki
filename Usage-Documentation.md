@@ -3,7 +3,7 @@ The files used in this example are find in the Examples folder of the repository
 
 **Producing a SuperTranscript**
 
-    python Lace.py Example/Example_genome.fasta Example/clusters.txt -a -t -o Test
+    python Lace.py Example/Example_genome.fasta Example/clusters.txt -t -o Test
 
 Where _Genome.fasta_ is a fasta file which contains all the transcripts for all the genes/clusters you wish to construct a SuperTranscript for, _Clusters.txt_ is a text file containing two tab separated columns containing the transcript/contig name in the first column and the cluster/gene name in the second column (as is the output of Corset).
 
@@ -43,8 +43,7 @@ The outputs of this script are:
 - A .psl containing the pairwise alignment of all transcripts by blat per gene.  
 - SuperDuper.fasta containing the SuperTranscript sequence per gene.  
 - SuperDuper.gff The annotation for each SuperTranscript obtained from the overlap graph.
-- SuperDuperTrans.gff The annotation of the transcripts on the SuperTranscript [Optional - if --alternate flag invoked]  
-- LogOut.pdf A pdf documenting various metrics for assessing the quality of the SuperTranscript construction. [Optional]  
+ 
 
 **Extracting the annotation of transcripts against the SuperTranscript**
 
@@ -110,3 +109,7 @@ The code to produce the splice block annotation:
     python Mobius.py SJ.out.tab SuperDuper.fasta  
 
 Output: Spliced.gtf (the annotation file based off of splice blocks)
+
+**The Perils of Large Clusters**
+
+One problem that users have encountered are what to do with large clusters! These large clusters can sometimes include several hundred contigs, or some contigs which have serveral hundred kbp of sequence. De Novo assembly is a really hard job and often junk can be compiled into contigs or a group of many junk contigs can be clustered together, sweeping up the garbage. One can try and cluster them into superTranscripts but BLAT may take a long time to align them (and stall) and Lace may not like making such a large graph! So if you run into issues where Lace takes too long or BLAT hangs e.t.c i would edit your cluster file and remove the cluster or contig which is causing the issue, whilst there may be some real sequence buried in the junk it will be had to see the forest from the trees...so in our experience it is best to just cut your losses!
