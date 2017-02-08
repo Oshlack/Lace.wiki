@@ -94,6 +94,9 @@ Here we now have DeNovo assembled contigs, _Trinity.fasta_ from our raw reads as
 
     python Lace.py Trinity.fasta clusters.txt -t --cores 16 -o FlyLace/
 
+
+Caveat: As is mentioned in the usage documentation, when dealing with DeNovo assembled transcriptome sometimes Corset clusters too large clusters or trinity constructs monster contigs with several 100 kbps of sequences. This can cause problems for BLAT and lace unless your server has enormous ammounts of RAM. So if you run it to such troubles think about removing the large contig or the cluster with many contigs, since they are more than likely flooded with a deluge of junk.
+
 #Step 5: Map reads to superTranscriptome using STAR
 
 Now we need to map reads to the superTranscriptome, again for the examples sake we just do a 1-pass STAR mapping.
