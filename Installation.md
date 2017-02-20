@@ -1,11 +1,6 @@
-**STEP 1**  
-Download the Lace software:
+**STEP 1**
 
-If you are a git user:
-
-    git clone https://github.com/Oshlack/Lace.git    
-
-(If not simply download straight from github)
+Download the latest Lace software from https://github.com/Oshlack/Lace/releases
 
 **STEP 2 : EASY MODE**  
 If you have conda/anaconda installed (or wish to do so - recommended - see below)
