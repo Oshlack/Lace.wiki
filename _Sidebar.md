@@ -9,8 +9,9 @@
 
 [[Usage Documentation]]
 
+[[Getting Help]]
+
 # Tutorials
-[[Example: combining a reference and assembled transcriptome]]
 
 [[Example: Differential Transcript Usage on a non model organism]]
 
