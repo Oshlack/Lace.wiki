@@ -31,7 +31,8 @@ If you have conda setup:
 
 The packages you will require apart from python3 are (any version compatible with python3):
 - pandas  
-- networkx  
+- networkx 1.1 
 - numpy
 - matplotlib
 
+**N.B In September 2017 Netoworkx moved from version 1.1 -> 2.0 and changed a lot of its functionality, currently Lace does NOT support networkx version 2.0**
