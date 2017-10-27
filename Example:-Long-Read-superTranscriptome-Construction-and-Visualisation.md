@@ -1,10 +1,10 @@
-#Introduction
+# Introduction
 
 In this tutorial i will try and go through the steps on how one might construct superTranscripts from long read RNA reads (for example from Oxford Nanopore or PacBio).
 
 If you don't want to read the details but just want the recipe for making a tasty long read super transcriptome just read the following summary:
 
-##Quick Overview
+## Quick Overview
 1. De Novo assembled reads into contigs (For example with [Trinity](https://github.com/trinityrnaseq/trinityrnaseq) or [Canu](https://github.com/marbl/canu) )
 
 2. Cluster contigs (For examples with [RapClust](https://github.com/COMBINE-lab/RapClust) or [Corset] (https://github.com/Oshlack/Corset/wiki) )
@@ -13,7 +13,7 @@ If you don't want to read the details but just want the recipe for making a tast
 
 4. Visualise clusters with STViewer (part of the Lace suite)
 
-#Step 1 - De Novo Assembly
+# Step 1 - De Novo Assembly
 
 Here we use Canu which specialise in Long Read data genome assembly, but we could have just as easily used Trinity but we already go through how to use Trinity in another tutorial, so it is good to promote other excellent tools.
 
@@ -24,7 +24,7 @@ N.B. You can download this play dataset [here](https://github.com/PacificBioscie
      genomeSize=3000m \
      -pacbio-raw IsoSeq_MCF7_2015edition_polished.unimapped.fasta
 
-#Step 2  - Cluster
+# Step 2  - Cluster
 
 Here you can use either RapClust or Corset (in fact they are very similar in approach) RapClust the main difference (apart from speed) is that RapClust uses equivalence classes from pseudo-aligned reads to the transcriptome to cluster using the [MCL](http://micans.org/mcl/) whereas Corset uses aligned reads to the transcriptome to group using a hierarchical clustering method. Here i will show how to use RapClust (since i highlighted how to use Corset in another tutorial)
 
@@ -37,7 +37,7 @@ Using Salmon or Sailfish one can index the transcriptome and pseudoalign using t
     salmon index -t MCF7.contigs.fasta -i transcripts_index --type quasi -k 31
     salmon quant -i transcripts_index -l A -r ../IsoSeq_MCF7_2015edition_polished.unimapped.fasta -o transcripts_quant --dumpEq    
     
-##Step 2b - RapClust Time
+## Step 2b - RapClust Time
 
 Now because (at the current time of writing) the latest binary version of salmon is not 100% compatible with RapClust we need to rename the folder aux_info -> aux, furthermore we need to ensure we are using python 2.7 since that is what RapClust was written in.
 
@@ -57,7 +57,7 @@ Now we can cluster! Hooray! (In a python 2.7 environment)
 
     RapClust --config config.yaml    
 
-#Step 3 - Construct superTranscriptome
+# Step 3 - Construct superTranscriptome
 
 Now we can use out trusty lace to construct a superTranscript per cluster. But first in order to do so we need to collate the cluster info from RapClust into the right format for Lace, I made a quick script to do that:
 
@@ -88,7 +88,7 @@ Now run Lace: <Lace Requires Python3 so you will have to switch environments, th
     mkdir Laced
     python Lace.py MCF7.contigs.fasta clusters.txt -o Laced
 
-#Step 4 - Visualise a cluster [Optional]
+# Step 4 - Visualise a cluster [Optional]
 
 Now say we want to visualise how the contigs build up the superTranscripts, we can use STViewer.py to take a peek at Cluster2:
 
