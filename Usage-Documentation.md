@@ -3,7 +3,7 @@ The files used in this example are find in the Examples folder of the repository
 
 **Producing a SuperTranscript**
 
-    python Lace.py Example/Example_genome.fasta Example/clusters.txt -t -o Test
+    python Lace.py Example/Example_Genome.fasta Example/clusters.txt -t -o Test
 
 Where _Genome.fasta_ is a fasta file which contains all the transcripts for all the genes/clusters you wish to construct a SuperTranscript for, _Clusters.txt_ is a text file containing two tab separated columns containing the transcript/contig name in the first column and the cluster/gene name in the second column (as is the output of Corset).
 
