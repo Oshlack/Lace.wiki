@@ -30,63 +30,42 @@ There are not many public datasets with non-model organisms with alternative tra
 
 # Step 3: Clustering with Corset (or something else)
 
-[Alternatively]
-Rather than clustering with Corset one could use the clustering already done in the Trinity step previous (Where each contig is assigned a cluster and the fasta files are given as TRINITY_<contig_id>_<cluster_id>. I made a little script to produce the clusters.txt file need by Lace by extracting contig and cluster name from the Trinity.fasta output. 
-Simply run: 
+Contigs need to be clustered into gene groups before Lace can be used to assemble them into a superTranscript.
+Corset, Grouper, CD-HIT or Trinity's own clustering could be used for this. Here we describe using corset which was
+created by the same authors as Lace and it what we used for all results in our paper.
+To run corset you first need to align the reads to the de novo assembled transcriptome. We recommend doing this with either salmon (fast) or bowtie (accurate):
 
-    python Extract_Trinity_Cluster.py Trinity.fasta
-
-__Extract_Trinity_Cluster.py:__
-
-    import sys
-    if(len(sys.argv) < 2):
-        print("Please include name of Trinity fasta file you wish to parse")
-        sys.exit()
-    f = open(sys.argv[1],'r') #open file
-    fw = open('clusters.txt','w') #open file to write to
-
-    for line in f:
-        if('>' in line):
-                contig_name = line.split()[0].lstrip('>')
-                temp = (line.lstrip('>')).split()[0].split('_')
-                cluster_name = "_".join([temp[2],temp[3],temp[4]])
-                fw.write(contig_name + "\t" + cluster_name + "\n")
-
-        else:
-                continue
-
-    fw.close()
-    f.close()
-
-However i don't recommend this path since from my experience the Trinity clustering isn't as good as the Corset clustering, often one gets many, many more clusters than Corset.
-
-## Step 3a: Map reads to contigs using STAR (or some other mapper)
-
-This is necessary for the clustering which we will do later with Corset. Here we will do a simple one pass STAR mapping for the examples sake since it is a small dataset, but if you want to be more precise do a 2-pass mapping.
-
-    #First Index
-    starindex="STAR_Trin_Index"
-    mkdir $starindex
-
-    STAR --runMode genomeGenerate --runThreadN 16 --genomeDir STAR_Trin_Index --genomeFastaFiles Trinity.fasta --limitGenomeGenerateRAM 33000000000 #The last flag is not necessary unless the size of your genome exceeds STAR default
-    #Now map each files with just a simple 1 pass
-    outdir="Map_Trinity"
-    mkdir $outdir
-    ls *.fastq | rev | cut -c 7- | rev | uniq > myfiles #Just get prefix to
-    for i in `cat myfiles`; do
-        echo "Performing alignment on file $i"
-        STAR --genomeDir $starindex \
-        --readFilesIn "$i".fastq \
-        --outFileNamePrefix $outdir/"$i" \
-        --outSAMtype BAM Unsorted --runThreadN 20;
-    done   
-
-## Step 3b : Run Corset to cluster
-    for FILE in `ls Map_Trinity/*.bam`; do
-        /home/anthonyh/corset-1.05-linux64/corset -r true-stop $FILE &
+## Running corset with salmon alignment
+    #build the index
+    salmon index --index Trinity --transcripts Trinity.fasta
+    #get the sample names (remove the paired end id)
+    FILES=`ls SRR*_P1.fastq | sed 's/_P1.fastq//g'`
+    for F in $FILES ; do
+        R1=${F}_P1.fastq
+        R2=${F}_P2.fastq
+        salmon quant --index Trinity --libType IU --dumpEq -1 $R1 -2 --output ${F}.out
     done
-    wait
-    corset -g 1,1,1,1,1,1 -n A1,A1,A1,B1,B1,B1 -i corset *.corset-reads #Here we pretend all samples are from the same group so that no sepeartion of clusters due to DE will take place
+
+    corset -D 9999999 -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 -i salmon_eq_classes SRR*/aux_info/eq_classes.txt
+
+
+## Running corset with bowtie alignment
+
+    bowtie-build Trinity.fasta Trinity
+   
+    FILES=`ls SRR*_P1.fastq | sed 's/_P1.fastq//g'`
+    for F in $FILES ; do
+        R1=${F}_P1.fastq
+        R2=${F}_P2.fastq
+        bowtie --all -S Trinity -1 $R1 -2 $R2 > ${F}.sam  
+        samtools view -S -b ${F}.sam > ${F}.bam
+    done
+    corset -D 9999999 -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 *.bam
+
+It is important to specify the --dumpEq flag is running salmon, or the --all flag for bowtie. The -g flag is also
+important for corset if you are performing differential transcript usage analysis, but should be left off if you are
+interested in differential expression at the gene level.
+
 
 # Step 4: Create your superTranscripts using Lace
 
