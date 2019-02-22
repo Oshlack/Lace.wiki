@@ -62,9 +62,9 @@ To run corset you first need to align the reads to the de novo assembled transcr
     done
     corset -D 9999999 -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 *.bam
 
-It is important to specify the --dumpEq flag is running salmon, or the --all flag for bowtie. The -g flag is also
+It is important to specify the --dumpEq flag if running salmon, or the --all flag for bowtie. The -D flag is also
 important for corset if you are performing differential transcript usage analysis, but should be left off if you are
-interested in differential expression at the gene level.
+interested in superTranscripts for other reasons.
 
 
 # Step 4: Create your superTranscripts using Lace
