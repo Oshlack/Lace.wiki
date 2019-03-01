@@ -37,28 +37,21 @@ To run corset you first need to align the reads to the de novo assembled transcr
 
 ## Running corset with salmon alignment
     #build the index
-    salmon index --index Trinity --transcripts Trinity.fasta
-    #get the sample names (remove the paired end id)
-    FILES=`ls SRR*_P1.fastq | sed 's/_P1.fastq//g'`
-    for F in $FILES ; do
-        R1=${F}_P1.fastq
-        R2=${F}_P2.fastq
-        salmon quant --index Trinity --libType IU --dumpEq -1 $R1 -2 --output ${F}.out
+    salmon index --index Trinity --transcripts Trinity.fasta  
+    for FILE in `ls SRR*.fastq` ; do
+        salmon quant --index Trinity --libType U --dumpEq -r $FILE --output ${FILE}.out
     done
 
-    corset -D 9999999 -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 -i salmon_eq_classes SRR*/aux_info/eq_classes.txt
+    corset -D 9999999 -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 -i salmon_eq_classes SRR*out/aux_info/eq_classes.txt
 
 
 ## Running corset with bowtie alignment
 
     bowtie-build Trinity.fasta Trinity
    
-    FILES=`ls SRR*_P1.fastq | sed 's/_P1.fastq//g'`
-    for F in $FILES ; do
-        R1=${F}_P1.fastq
-        R2=${F}_P2.fastq
-        bowtie --all -S Trinity -1 $R1 -2 $R2 > ${F}.sam  
-        samtools view -S -b ${F}.sam > ${F}.bam
+    for FILE in `ls SRR*.fastq` ; do
+        bowtie --all -S Trinity $FILE > ${FILE}.sam  
+        samtools view -S -b ${FILE}.sam > ${FILE}.bam
     done
     corset -D 9999999 -g 1,1,1,2,2,2 -n A1,A2,A3,B1,B2,B3 *.bam
 
