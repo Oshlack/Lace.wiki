@@ -84,18 +84,23 @@ Now we need to map reads to the superTranscriptome, again for the examples sake 
     starindex="STAR_ST_Index"
     mkdir $starindex
 
-    STAR --runMode genomeGenerate --runThreadN 16 --genomeDir $starindex --genomeFastaFiles FlyLace/SuperDuper.fasta
+    STAR --runMode genomeGenerate --runThreadN 16 --genomeDir $starindex --genomeFastaFiles FlyLace/SuperDuper.fasta --sjdbGTFfile FlyLace/SuperDuper.gff --sjdbGTFtagExonParentTranscript gene_id
 
-    #Now map each files with just a simple 1 pass
+
+    #Now map each file with STAR
     outdir="Map_ST"
     mkdir $outdir
     ls *.fastq | rev | cut -c 7- | rev | uniq > myfiles #Just get prefix to
     for i in `cat myfiles`; do
         echo "Performing alignment on file $i"
-        STAR --genomeDir $starindex \
+
+        STAR --runMode alignReads \
+        --twopassMode Basic \
+        --runThreadN 20 \
+        --outSAMtype BAM SortedByCoordinate \
+        --genomeDir $starindex \
         --readFilesIn "$i".fastq \
-        --outFileNamePrefix $outdir/"$i" \
-        --outSAMtype BAM Unsorted --runThreadN 20;
+        --outFileNamePrefix $outdir/"$i" ;
     done
 
 # Step 6: Construct dynamic blocks annotation [Optional]
