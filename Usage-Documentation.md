@@ -36,13 +36,12 @@ To get the help options simply type:
                         Output Directory
       
 
-Note: By default all the fasta files and psl files required for the BLAT pair-wise alignment will be produced in the folder where your run in if not specified otherwise.   
+Note: By default all the output files will be produced in the folder where you run if not specified otherwise. Intermediate fasta files and psl files required for the BLAT pair-wise alignment will be produced in the SuperFiles subdirectory unless you use the tidy option.
 
 The outputs of this script are:  
-- A .fasta file containing all transcripts for each gene.  
-- A .psl containing the pairwise alignment of all transcripts by blat per gene.  
-- SuperDuper.fasta containing the SuperTranscript sequence per gene.  
-- SuperDuper.gff The annotation for each SuperTranscript obtained from the overlap graph.
+- SuperDuper.fasta containing the SuperTranscript sequence per gene. The SuperTranscript ID line include the cluster ID, the number of transcripts used in construction and the number of whirls (loops in the splicing graph). Whirls can result in repeated sequence in the SuperTranscript. If the transcript and while numbers are -1, this indicates that the splicing graph was too complex to construct and instead Lace reported the longest isoform. 
+- SuperDuper.gff The annotation for each SuperTranscript obtained from the overlap graph. This annotates the superTranscript blocks and can be used for downstream alignment and counting for differential transcript usage. Note that it does not link blocks to transcripts, ie. it is not an annotation of transcripts to the SuperTranscript (see next section for that). 
+- Intermediate files: .fasta files containing all transcripts for each gene and .psl files containing the pairwise alignment of all transcripts by blat per gene. These are generally not needed for downstream analysis.
  
 
 **Extracting the annotation of transcripts against the SuperTranscript**
