@@ -8,7 +8,7 @@ Once you have the Lace software:
 
     cd Lace
     conda env create -f environment.yml 
-    source activate lace
+    conda activate lace
 
 If you are not currently a python user, but want python and all (this is a large amount) of its most useful scientific packages. Download Anaconda (https://www.continuum.io/downloads)  
 
