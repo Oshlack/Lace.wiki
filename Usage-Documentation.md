@@ -3,7 +3,7 @@ The files used in this example are find in the Examples folder of the repository
 
 **Producing a SuperTranscript**
 
-    python Lace.py Example/Example_Genome.fasta Example/clusters.txt -t -o Test
+    Lace/Lace_run.py Example/Example_Genome.fasta Example/clusters.txt -t -o Test
 
 Where _Genome.fasta_ is a fasta file which contains all the transcripts for all the genes/clusters you wish to construct a SuperTranscript for, _Clusters.txt_ is a text file containing two tab separated columns containing the transcript/contig name in the first column and the cluster/gene name in the second column (as is the output of Corset).
 
@@ -13,30 +13,24 @@ This runs in parallel mode (each gene can be run as a separate stand alone threa
 
 To get the help options simply type:  
 
-    python Lace.py --help
-    usage: Lace.py [-h] [--cores CORES] [--alternate] [--tidy]
-                 TranscriptFile ClusterFile  
+    Lace/Lace_run.pyLace.py --help
+```
+usage: Lace_run.py [-h] [--cores CORES] [--alternate] [--tidy] [--maxTran MAXTRAN] [--outputDir OUTPUTDIR] TranscriptsFile ClusterFile
 
-    positional arguments:  
-      TranscriptFile        The name of the fasta file containing all transcripts  
-      ClusterFile       The name of the text file with the transcript to cluster
-                    mapping  
+positional arguments:
+  TranscriptsFile       The name of the fasta file containing all transcripts
+  ClusterFile           The name of the text file with the transcript to cluster mapping
 
-    optional arguments:  
-      -h, --help        show this help message and exit  
-      --cores CORES     The number of cores you wish to run the job on (default = 4)  
-      --alternate, -a  Create alternate annotations and create metrics on success  
-                    of SuperTranscript Building
-      --tidy, -t      Move intermediate fasta files into folder: SuperFiles
-                        after running  
-      --maxTran MAXTRAN  Set a maximum for the number of transcripts from a
-                     cluster to be included for building the SuperTranscript
-                     (default=50). 
-      --outputDir OUTPUTDIR, -o OUTPUTDIR
+optional arguments:
+  -h, --help            show this help message and exit
+  --cores CORES         The number of cores you wish to run the job on (default = 1)
+  --alternate, -a       Create alternate annotations and create metrics on success of SuperTranscript Building
+  --tidy, -t            Remove intermediate fasta files after running
+  --maxTran MAXTRAN     Set a maximum for the number of transcripts from a cluster to be included for building the SuperTranscript (default=50).
+  --outputDir OUTPUTDIR, -o OUTPUTDIR
                         Output Directory
-      
 
-Note: By default all the output files will be produced in the folder where you run if not specified otherwise. Intermediate fasta files and psl files required for the BLAT pair-wise alignment will be produced in the SuperFiles subdirectory unless you use the tidy option.
+```
 
 The outputs of this script are:  
 - SuperDuper.fasta containing the SuperTranscript sequence per gene. The SuperTranscript ID line include the cluster ID, the number of transcripts used in construction and the number of whirls (loops in the splicing graph). Whirls can result in repeated sequence in the SuperTranscript. If the transcript and while numbers are -1, this indicates that the splicing graph was too complex to construct and instead Lace reported the longest isoform. 
@@ -54,7 +48,7 @@ Move into output directory:
 
 Make the alternate annotation (if not called as flag in original lace running (-a) this requires that you run the tool in the same directory as Superduper.fasta and the *.fasta files created for each gene):
 
-    python ../Checker.py SuperDuper.fasta
+    python Lace/Checker.py SuperDuper.fasta
 
     usage: Checker.py [-h] [--cores CORES] SuperFile  
 
@@ -82,7 +76,7 @@ This will load igv (if you have it installed), then one simply has to load the S
 Another function which the lace package includes is to view for a given gene the coverage of each transcript on the SuperTranscript. To run this script make sure to be in the same directory as SuperDuper.fasta.
 
     
-    python ../STViewer.py SuperFiles/GeneA.fasta
+    python Lace/STViewer.py SuperFiles/GeneA.fasta
 
     usage: STViewer.py  GeneFile 
 
@@ -105,7 +99,7 @@ In order to create this annotation one has to have mapped the reads back to the 
 
 The code to produce the splice block annotation:  
  
-    python Mobius.py SJ.out.tab SuperDuper.fasta  
+    python Lace/Mobius.py SJ.out.tab SuperDuper.fasta  
 
 Output: Spliced.gtf (the annotation file based off of splice blocks)
 
